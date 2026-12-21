@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/csp.mjs out && node scripts/sw.mjs out",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "bun lint",
+    "typecheck": "next typegen && bun check",
     "test": "node --test test/*.test.mjs",
     "e2e": "playwright test",
     "example": "node scripts/example.mjs"
@@ -31,6 +31,6 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": []
 }
