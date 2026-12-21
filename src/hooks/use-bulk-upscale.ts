@@ -59,7 +59,7 @@ export function useBulkUpscale() {
   }, []);
 
   const runner = useCallback(
-    async (run: Run, extra: boolean) => {
+    async function work(run: Run, extra: boolean) {
       run.runners += 1;
       const current = () => runRef.current === run;
       let own: Worker | null = null;
@@ -99,7 +99,7 @@ export function useBulkUpscale() {
           if (!run.warm) {
             run.warm = true;
             setLoading(null);
-            while (run.runners < poolSize() && run.pending.length > 0) void runner(run, true);
+            while (run.runners < poolSize() && run.pending.length > 0) void work(run, true);
           }
         } catch (error) {
           if (!current()) return;
