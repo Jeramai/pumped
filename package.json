@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build && node scripts/csp.mjs out && node scripts/sw.mjs out",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && bun check",
     "test": "node --test test/*.test.mjs",
     "e2e": "playwright test",
     "example": "node scripts/example.mjs"
