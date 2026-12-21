@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/csp.mjs out && node scripts/sw.mjs out",
-    "lint": "eslint",
+    "lint": "bun lint",
     "typecheck": "next typegen && bun check",
     "test": "node --test test/*.test.mjs",
     "e2e": "playwright test",
